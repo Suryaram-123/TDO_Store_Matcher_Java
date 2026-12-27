@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TDO Store Matching</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="streamlit.css">
+</head>
+<body>
+<div class="stApp">
+<div class="block-container">
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <header style="margin-bottom:36px">
+    <div class="brand">NIQ</div>
+    <div>
+      <h1>Trade Dimensions Operations</h1>
+      <p>Store Matching Automation Engine</p>
+    </div>
+  </header>
+
+  <div class="columns">
+    <div class="copy" style="padding-top:28px">
+      <span class="eyebrow">QUALITY ANALYSIS</span>
+      <h2>Upload. Validate. <strong>Match.</strong></h2>
+    </div>
+
+    <div class="card-col">
+      <div class="card-header">
+        <div class="shield">✓</div>
+        <h3>Upload your workbooks</h3>
+        <p class="muted">All file types supported • No upload size limit</p>
+      </div>
+
+      <div class="slot-label">1. Matches To Review</div>
+      <div class="uploader" data-slot="matches" aria-label="Upload Matches To Review file"></div>
+      <div class="slot-label">2. Dupe Browser</div>
+      <div class="uploader" data-slot="browser" aria-label="Upload Dupe Browser file"></div>
+
+      <div class="status-box" id="ready"></div>
+      <button id="run" type="button" disabled>Execute analysis</button>
+      <div class="spinner" id="spinner" hidden><i></i><span>Running analysis...</span></div>
+      <div class="status-box" id="error" style="color:#c62828" hidden></div>
+
+      <div id="result" hidden>
+        <div class="status-box" id="done" style="color:#078a2a"></div>
+        <div class="metrics-strip">
+          <span>TDLINX Match: <b id="m-tdlinx"></b></span>
+          <span>Duplicate Match: <b id="m-dupe"></b></span>
+        </div>
+        <button id="download" type="button">Download processed workbook</button>
+      </div>
+    </div>
+  </div>
+  <div class="version-footer">version:1.4.2</div>
+</div>
+</div>
+<script src="js/xlsx.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
